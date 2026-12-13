@@ -1,0 +1,30 @@
+﻿Tablo,Tablo kayit sayisi,Kolon,Veri tipi,Tip yakinligi,Gercek deger turu,PK,FK (tanimli),NOT NULL,NULL sayisi,Benzersiz deger sayisi,Tekrarli deger var mi,Min,Max
+Courses,10,CourseCode,TEXT,TEXT,text,Evet,,,0,10,Hayir,BM101,YM205
+Courses,10,CourseTitle,TEXT,TEXT,text,,,Evet,0,10,Hayir,Devre Analizi,Yoneylem Arastirmasi
+Courses,10,DeptCode,TEXT,TEXT,text,,,,0,7,Evet,BM,YM
+Courses,10,Credits,INTEGER,INTEGER,integer,,,,0,2,Evet,3,4
+Departments,8,DeptCode,TEXT,TEXT,text,Evet,,,0,8,Hayir,BM,YM
+Departments,8,DeptName,TEXT,TEXT,text,,,Evet,0,8,Hayir,Bilgisayar Muhendisligi,Yazilim Muhendisligi
+Departments,8,FacultyRef,TEXT,TEXT,text,,Faculties.FacultyCode,,0,3,Evet,FEN,MUH
+Enrollments,178,StudentID,INTEGER,INTEGER,integer,Evet,,Evet,0,45,Evet,240609001,240609045
+Enrollments,178,CourseCode,TEXT,TEXT,text,Evet,,Evet,0,10,Evet,BM101,YM205
+Enrollments,178,SemesterNo,INTEGER,INTEGER,integer,,,,0,6,Evet,1,6
+Enrollments,178,GradePoint,REAL,REAL,real,,,,0,127,Evet,1.52,3.95
+Faculties,4,FacultyCode,TEXT,TEXT,text,Evet,,,0,4,Hayir,FEN,TIP
+Faculties,4,FacultyName,TEXT,TEXT,text,,,Evet,0,4,Hayir,Fen Fakultesi,Tip Fakultesi
+Instructors,16,InstructorID,INTEGER,INTEGER,integer,Evet,,,0,16,Hayir,201,216
+Instructors,16,FullName,TEXT,TEXT,text,,,Evet,0,16,Hayir,Dr. Ali Yilmaz,Dr. Zeynep Yilmaz
+Instructors,16,DeptCode,TEXT,TEXT,text,,,,0,8,Evet,BM,YM
+LibraryLoans,30,LoanID,INTEGER,INTEGER,integer,Evet,,,0,30,Hayir,5001,5030
+LibraryLoans,30,BorrowerID,INTEGER,INTEGER,integer,,,,0,25,Evet,240609001,240609025
+LibraryLoans,30,BookTitle,TEXT,TEXT,text,,,,0,30,Hayir,Ders Kitabi #1,Ders Kitabi #9
+LibraryLoans,30,LoanDate,TEXT,TEXT,date,,,,0,30,Hayir,2026-10-01,2026-11-28
+StudentProfiles,40,StudentID,INTEGER,INTEGER,integer,Evet,,,0,40,Hayir,240609001,240609040
+StudentProfiles,40,Email,TEXT,TEXT,text,,,,0,40,Hayir,ogr240609001@uni.edu.tr,ogr240609040@uni.edu.tr
+StudentProfiles,40,City,TEXT,TEXT,text,,,,0,8,Evet,Adana,Trabzon
+StudentProfiles,40,GPA,REAL,REAL,real,,,,0,35,Evet,2.01,3.99
+Students,45,StudentID,INTEGER,INTEGER,integer,Evet,,,0,45,Hayir,240609001,240609045
+Students,45,FullName,TEXT,TEXT,text,,,Evet,0,45,Hayir,Ali Kilic,Zeynep Yildiz
+Students,45,DeptCode,TEXT,TEXT,text,,Departments.DeptCode,,0,8,Evet,BM,YM
+Students,45,AdvisorID,INTEGER,INTEGER,integer,,,,0,16,Evet,201,216
+Students,45,EnrollmentYear,INTEGER,INTEGER,integer,,,,0,4,Evet,2023,2026

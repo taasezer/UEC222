@@ -1,0 +1,53 @@
+﻿Tablo,Tablo kayit sayisi,Kolon,Veri tipi,Tip yakinligi,Gercek deger turu,PK,FK (tanimli),NOT NULL,NULL sayisi,Benzersiz deger sayisi,Tekrarli deger var mi,Min,Max
+ArchiveNotes,0,NoteID,INTEGER,INTEGER,empty,Evet,,,0,0,Hayir,,
+ArchiveNotes,0,Content,TEXT,TEXT,empty,,,,0,0,Hayir,,
+AuditLog,40,LogID,INTEGER,INTEGER,integer,Evet,,,0,40,Hayir,1,40
+AuditLog,40,UserLevel,INTEGER,INTEGER,integer,,,,0,5,Evet,1,5
+AuditLog,40,Action,TEXT,TEXT,text,,,,0,5,Evet,DELETE,UPDATE
+AuditLog,40,CreatedAt,TEXT,TEXT,date,,,,0,40,Hayir,2026-02-01 10:28:00,2026-02-28 10:27:00
+Categories,6,CategoryID,INTEGER,INTEGER,integer,Evet,,,0,6,Hayir,1,6
+Categories,6,CategoryName,TEXT,TEXT,text,,,Evet,0,6,Hayir,Elektronik,Spor
+Cities,8,Code,TEXT,TEXT,text,Evet,,,0,8,Hayir,ADN,TRB
+Cities,8,CityName,TEXT,TEXT,text,,,Evet,0,8,Hayir,Adana,Trabzon
+Cities,8,Region,TEXT,TEXT,text,,,,0,5,Evet,Akdeniz,Marmara
+Customers,30,CustomerID,INTEGER,INTEGER,integer,Evet,,,0,30,Hayir,1001,1030
+Customers,30,Name,TEXT,TEXT,text,,,Evet,0,30,Hayir,Ali Yildiz,Zeynep Yildiz
+Customers,30,Email,TEXT,TEXT,text,,,,3,27,Hayir,musteri1001@ornek.com,musteri1030@ornek.com
+Customers,30,CityCode,TEXT,TEXT,text,,,,3,7,Evet,ADN,TRB
+EmployeeDetails,8,EmployeeID,INTEGER,INTEGER,integer,Evet,,,0,8,Hayir,1,8
+EmployeeDetails,8,Address,TEXT,TEXT,text,,,,0,8,Hayir,Adana Mah. No:18,Trabzon Mah. No:21
+EmployeeDetails,8,Phone,TEXT,TEXT,text,,,,0,8,Hayir,0555 000 0001,0555 000 0008
+EmployeeDetails,8,BirthYear,INTEGER,INTEGER,integer,,,,0,8,Hayir,1977,1991
+Employees,10,EmployeeID,INTEGER,INTEGER,integer,Evet,,,0,10,Hayir,1,10
+Employees,10,FirstName,TEXT,TEXT,text,,,Evet,0,10,Hayir,Ayse,Tuba
+Employees,10,LastName,TEXT,TEXT,text,,,Evet,0,3,Evet,Kilic,Yilmaz
+Employees,10,Title,TEXT,TEXT,text,,,,0,6,Evet,Depo Sorumlusu,Satis Temsilcisi
+Employees,10,ManagerID,INTEGER,INTEGER,integer,,,,1,3,Evet,1,3
+Invoices,45,InvoiceID,INTEGER,INTEGER,integer,Evet,,,0,45,Hayir,90001,90045
+Invoices,45,OrderID,INTEGER,INTEGER,integer,,,,0,45,Hayir,10001,10045
+Invoices,45,BuyerID,INTEGER,INTEGER,integer,,,,2,26,Evet,1001,1999
+Invoices,45,Amount,REAL,REAL,real,,,,0,44,Evet,1898.46,51161.86
+Invoices,45,InvoiceDate,TEXT,TEXT,date,,,,0,45,Hayir,2026-01-01,2026-05-13
+OrderDetails,160,OrderID,INTEGER,INTEGER,integer,Evet,Orders.OrderID,Evet,0,60,Evet,10001,10060
+OrderDetails,160,ProductID,INTEGER,INTEGER,integer,Evet,,Evet,0,20,Evet,501,520
+OrderDetails,160,Quantity,INTEGER,INTEGER,integer,,,,0,10,Evet,1,10
+OrderDetails,160,UnitPrice,REAL,REAL,real,,,,0,20,Evet,168.79,2245.73
+Orders,60,OrderID,INTEGER,INTEGER,integer,Evet,,,0,60,Hayir,10001,10060
+Orders,60,ClientNumber,INTEGER,INTEGER,integer,,,,0,25,Evet,1001,1025
+Orders,60,EmployeeID,INTEGER,INTEGER,integer,,Employees.EmployeeID,,4,7,Evet,4,10
+Orders,60,OrderDate,TEXT,TEXT,date,,,,0,60,Hayir,2026-01-01,2026-06-27
+Products,20,ProductID,INTEGER,INTEGER,integer,Evet,,,0,20,Hayir,501,520
+Products,20,ProductName,TEXT,TEXT,text,,,Evet,0,20,Hayir,Ajanda,Yastik
+Products,20,CategoryID,INTEGER,INTEGER,integer,,Categories.CategoryID,,0,6,Evet,1,6
+Products,20,UnitPrice,REAL,REAL,real,,,,0,20,Hayir,168.79,2245.73
+Products,20,Stock,INTEGER,INTEGER,integer,,,,0,20,Hayir,1,182
+Returns,12,ReturnID,INTEGER,INTEGER,integer,Evet,,,0,12,Hayir,70001,70012
+Returns,12,OrderID,INTEGER,INTEGER,integer,,,,0,11,Evet,10007,10060
+Returns,12,ProductID,INTEGER,INTEGER,integer,,,,0,10,Evet,502,520
+Returns,12,Reason,TEXT,TEXT,text,,,,0,4,Evet,Beden uymadi,Yanlis urun
+Returns,12,ReturnDate,TEXT,TEXT,date,,,,0,11,Evet,2026-01-29,2026-07-07
+Shipments,123,ShipmentID,INTEGER,INTEGER,integer,Evet,,,0,123,Hayir,80001,80123
+Shipments,123,OrderID,INTEGER,INTEGER,integer,,OrderDetails.OrderID,,0,54,Evet,10001,10060
+Shipments,123,ProductID,INTEGER,INTEGER,integer,,OrderDetails.ProductID,,0,20,Evet,501,520
+Shipments,123,Carrier,TEXT,TEXT,text,,,,0,4,Evet,Aras,Yurtici
+Shipments,123,ShipDate,TEXT,TEXT,date,,,,0,54,Evet,2026-01-03,2026-06-29

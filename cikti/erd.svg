@@ -1,0 +1,317 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2755" height="718" viewBox="0 0 2755 718" font-family="Segoe UI, Arial, sans-serif">
+<defs>
+  <marker id="arrow-def" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#1d4ed8"/></marker>
+  <marker id="arrow-disc" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#0f766e"/></marker>
+  <filter id="shadow" x="-3%" y="-3%" width="108%" height="108%"><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0f172a" flood-opacity="0.10"/></filter>
+</defs>
+<rect width="2755" height="718" fill="#f8fafc"/>
+<text x="45" y="34" font-size="18" font-weight="700" fill="#0f172a">Veritabanı İlişki Diyagramı (ERD) — test_veritabani.db</text>
+<text x="45" y="54" font-size="12" fill="#64748b">Tablo: 13 | Gösterilen İlişki (1:1 / 1:N): 12</text>
+<line x1="2335" y1="30" x2="2380" y2="30" stroke="#1d4ed8" stroke-width="2.5"/>
+<text x="2387" y="34" font-size="12" fill="#0f172a">Tanımlı FK (Kesin)</text>
+<line x1="2525" y1="30" x2="2570" y2="30" stroke="#0f766e" stroke-width="2.5" stroke-dasharray="6,4"/>
+<text x="2577" y="34" font-size="12" fill="#0f172a">Keşfedilen İlişki (Olası)</text>
+<path d="M 310.0 138.0 C 406.8 138.0, 428.2 171.0, 525.0 171.0" fill="none" stroke="#1d4ed8" stroke-width="2.0" marker-end="url(#arrow-def)"/>
+<path d="M 310.0 469.0 C 518.5 374.0, 796.5 65.0, 1005.0 160.0" fill="none" stroke="#1d4ed8" stroke-width="2.0" marker-end="url(#arrow-def)"/>
+<path d="M 1270.0 160.0 C 1366.8 160.0, 1388.2 160.0, 1485.0 160.0" fill="none" stroke="#1d4ed8" stroke-width="2.0" marker-end="url(#arrow-def)"/>
+<path d="M 1750.0 160.0 C 1846.8 160.0, 1868.2 375.0, 1965.0 375.0" fill="none" stroke="#1d4ed8" stroke-width="2.0" marker-end="url(#arrow-def)"/>
+<path d="M 310.0 469.0 C 406.8 469.0, 428.2 546.0, 525.0 546.0" fill="none" stroke="#0f766e" stroke-width="2.0" stroke-dasharray="7,4" marker-end="url(#arrow-disc)"/>
+<path d="M 1270.0 160.0 C 1366.8 160.0, 1388.2 353.0, 1485.0 353.0" fill="none" stroke="#0f766e" stroke-width="2.0" stroke-dasharray="7,4" marker-end="url(#arrow-disc)"/>
+<path d="M 790.0 171.0 C 998.5 76.0, 1276.5 65.0, 1485.0 160.0" fill="none" stroke="#0f766e" stroke-width="2.0" stroke-dasharray="7,4" marker-end="url(#arrow-disc)"/>
+<path d="M 1750.0 160.0 C 1846.8 160.0, 1868.2 171.0, 1965.0 171.0" fill="none" stroke="#0f766e" stroke-width="2.0" stroke-dasharray="7,4" marker-end="url(#arrow-disc)"/>
+<path d="M 310.0 287.0 C 406.8 287.0, 428.2 364.0, 525.0 364.0" fill="none" stroke="#0f766e" stroke-width="2.0" stroke-dasharray="7,4" marker-end="url(#arrow-disc)"/>
+<path d="M 790.0 364.0 C 886.8 364.0, 908.2 160.0, 1005.0 160.0" fill="none" stroke="#0f766e" stroke-width="2.0" stroke-dasharray="7,4" marker-end="url(#arrow-disc)"/>
+<path d="M 790.0 364.0 C 998.5 459.0, 1276.5 448.0, 1485.0 353.0" fill="none" stroke="#0f766e" stroke-width="2.0" stroke-dasharray="7,4" marker-end="url(#arrow-disc)"/>
+<path d="M 310.0 441.0 C 375.0 421.0, 375.0 499.0, 310.0 479.0" fill="none" stroke="#0f766e" stroke-width="2.0" stroke-dasharray="7,4" marker-end="url(#arrow-disc)"/>
+<g filter="url(#shadow)">
+<rect x="45" y="95" width="265" height="86" rx="7" ry="7" fill="#ffffff" stroke="#334155" stroke-width="1.3"/>
+<path d="M 45 129 L 45 102 Q 45 95 52 95 L 303 95 Q 310 95 310 102 L 310 129 Z" fill="#1e3a5f"/>
+<text x="56" y="117" font-size="13" font-weight="700" fill="#ffffff">Categories</text>
+<text x="300" y="116" font-size="10.5" text-anchor="end" fill="#cbd5e1">6 kayıt</text>
+<rect x="55" y="133" width="23" height="14" rx="3" fill="#fef3c7"/>
+<text x="66.5" y="143.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#92400e">PK</text>
+<text x="84.0" y="144" font-size="11.5" fill="#0f172a">CategoryID</text>
+<text x="300" y="144" font-size="10.5" text-anchor="end" fill="#64748b">INTEGER</text>
+<rect x="46" y="151" width="263" height="22" fill="#f1f5f9"/>
+<text x="55.0" y="166" font-size="11.5" fill="#0f172a">CategoryName</text>
+<text x="300" y="166" font-size="10.5" text-anchor="end" fill="#64748b">TEXT</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="45" y="233" width="265" height="108" rx="7" ry="7" fill="#ffffff" stroke="#334155" stroke-width="1.3"/>
+<path d="M 45 267 L 45 240 Q 45 233 52 233 L 303 233 Q 310 233 310 240 L 310 267 Z" fill="#1e3a5f"/>
+<text x="56" y="255" font-size="13" font-weight="700" fill="#ffffff">Cities</text>
+<text x="300" y="254" font-size="10.5" text-anchor="end" fill="#cbd5e1">8 kayıt</text>
+<rect x="55" y="271" width="23" height="14" rx="3" fill="#fef3c7"/>
+<text x="66.5" y="281.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#92400e">PK</text>
+<text x="84.0" y="282" font-size="11.5" fill="#0f172a">Code</text>
+<text x="300" y="282" font-size="10.5" text-anchor="end" fill="#64748b">TEXT</text>
+<rect x="46" y="289" width="263" height="22" fill="#f1f5f9"/>
+<text x="55.0" y="304" font-size="11.5" fill="#0f172a">CityName</text>
+<text x="300" y="304" font-size="10.5" text-anchor="end" fill="#64748b">TEXT</text>
+<text x="55.0" y="326" font-size="11.5" fill="#0f172a">Region</text>
+<text x="300" y="326" font-size="10.5" text-anchor="end" fill="#64748b">TEXT</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="45" y="393" width="265" height="152" rx="7" ry="7" fill="#ffffff" stroke="#334155" stroke-width="1.3"/>
+<path d="M 45 427 L 45 400 Q 45 393 52 393 L 303 393 Q 310 393 310 400 L 310 427 Z" fill="#1e3a5f"/>
+<text x="56" y="415" font-size="13" font-weight="700" fill="#ffffff">Employees</text>
+<text x="300" y="414" font-size="10.5" text-anchor="end" fill="#cbd5e1">10 kayıt</text>
+<rect x="55" y="431" width="23" height="14" rx="3" fill="#fef3c7"/>
+<text x="66.5" y="441.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#92400e">PK</text>
+<text x="84.0" y="442" font-size="11.5" fill="#0f172a">EmployeeID</text>
+<text x="300" y="442" font-size="10.5" text-anchor="end" fill="#64748b">INTEGER</text>
+<rect x="46" y="449" width="263" height="22" fill="#f1f5f9"/>
+<text x="55.0" y="464" font-size="11.5" fill="#0f172a">FirstName</text>
+<text x="300" y="464" font-size="10.5" text-anchor="end" fill="#64748b">TEXT</text>
+<text x="55.0" y="486" font-size="11.5" fill="#0f172a">LastName</text>
+<text x="300" y="486" font-size="10.5" text-anchor="end" fill="#64748b">TEXT</text>
+<rect x="46" y="493" width="263" height="22" fill="#f1f5f9"/>
+<text x="55.0" y="508" font-size="11.5" fill="#0f172a">Title</text>
+<text x="300" y="508" font-size="10.5" text-anchor="end" fill="#64748b">TEXT</text>
+<rect x="55" y="519" width="30" height="14" rx="3" fill="#dbeafe"/>
+<text x="69.8" y="529.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1e40af">FK?</text>
+<text x="90.5" y="530" font-size="11.5" fill="#0f172a">ManagerID</text>
+<text x="300" y="530" font-size="10.5" text-anchor="end" fill="#64748b">INTEGER</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="525" y="95" width="265" height="152" rx="7" ry="7" fill="#ffffff" stroke="#334155" stroke-width="1.3"/>
+<path d="M 525 129 L 525 102 Q 525 95 532 95 L 783 95 Q 790 95 790 102 L 790 129 Z" fill="#1e3a5f"/>
+<text x="536" y="117" font-size="13" font-weight="700" fill="#ffffff">Products</text>
+<text x="780" y="116" font-size="10.5" text-anchor="end" fill="#cbd5e1">20 kayıt</text>
+<rect x="535" y="133" width="23" height="14" rx="3" fill="#fef3c7"/>
+<text x="546.5" y="143.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#92400e">PK</text>
+<text x="564.0" y="144" font-size="11.5" fill="#0f172a">ProductID</text>
+<text x="780" y="144" font-size="10.5" text-anchor="end" fill="#64748b">INTEGER</text>
+<rect x="526" y="151" width="263" height="22" fill="#f1f5f9"/>
+<text x="535.0" y="166" font-size="11.5" fill="#0f172a">ProductName</text>
+<text x="780" y="166" font-size="10.5" text-anchor="end" fill="#64748b">TEXT</text>
+<rect x="535" y="177" width="23" height="14" rx="3" fill="#dbeafe"/>
+<text x="546.5" y="187.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1e40af">FK</text>
+<text x="564.0" y="188" font-size="11.5" fill="#0f172a">CategoryID</text>
+<text x="780" y="188" font-size="10.5" text-anchor="end" fill="#64748b">INTEGER</text>
+<rect x="526" y="195" width="263" height="22" fill="#f1f5f9"/>
+<text x="535.0" y="210" font-size="11.5" fill="#0f172a">UnitPrice</text>
+<text x="780" y="210" font-size="10.5" text-anchor="end" fill="#64748b">REAL</text>
+<text x="535.0" y="232" font-size="11.5" fill="#0f172a">Stock</text>
+<text x="780" y="232" font-size="10.5" text-anchor="end" fill="#64748b">INTEGER</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="525" y="299" width="265" height="130" rx="7" ry="7" fill="#ffffff" stroke="#334155" stroke-width="1.3"/>
+<path d="M 525 333 L 525 306 Q 525 299 532 299 L 783 299 Q 790 299 790 306 L 790 333 Z" fill="#1e3a5f"/>
+<text x="536" y="321" font-size="13" font-weight="700" fill="#ffffff">Customers</text>
+<text x="780" y="320" font-size="10.5" text-anchor="end" fill="#cbd5e1">30 kayıt</text>
+<rect x="535" y="337" width="23" height="14" rx="3" fill="#fef3c7"/>
+<text x="546.5" y="347.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#92400e">PK</text>
+<text x="564.0" y="348" font-size="11.5" fill="#0f172a">CustomerID</text>
+<text x="780" y="348" font-size="10.5" text-anchor="end" fill="#64748b">INTEGER</text>
+<rect x="526" y="355" width="263" height="22" fill="#f1f5f9"/>
+<text x="535.0" y="370" font-size="11.5" fill="#0f172a">Name</text>
+<text x="780" y="370" font-size="10.5" text-anchor="end" fill="#64748b">TEXT</text>
+<text x="535.0" y="392" font-size="11.5" fill="#0f172a">Email</text>
+<text x="780" y="392" font-size="10.5" text-anchor="end" fill="#64748b">TEXT</text>
+<rect x="526" y="399" width="263" height="22" fill="#f1f5f9"/>
+<rect x="535" y="403" width="30" height="14" rx="3" fill="#dbeafe"/>
+<text x="549.8" y="413.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1e40af">FK?</text>
+<text x="570.5" y="414" font-size="11.5" fill="#0f172a">CityCode</text>
+<text x="780" y="414" font-size="10.5" text-anchor="end" fill="#64748b">TEXT</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="525" y="481" width="265" height="130" rx="7" ry="7" fill="#ffffff" stroke="#334155" stroke-width="1.3"/>
+<path d="M 525 515 L 525 488 Q 525 481 532 481 L 783 481 Q 790 481 790 488 L 790 515 Z" fill="#1e3a5f"/>
+<text x="536" y="503" font-size="13" font-weight="700" fill="#ffffff">EmployeeDetails</text>
+<text x="780" y="502" font-size="10.5" text-anchor="end" fill="#cbd5e1">8 kayıt</text>
+<rect x="535" y="519" width="49" height="14" rx="3" fill="#fef3c7"/>
+<text x="559.5" y="529.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#92400e">PK/FK?</text>
+<text x="590.0" y="530" font-size="11.5" fill="#0f172a">EmployeeID</text>
+<text x="780" y="530" font-size="10.5" text-anchor="end" fill="#64748b">INTEGER</text>
+<rect x="526" y="537" width="263" height="22" fill="#f1f5f9"/>
+<text x="535.0" y="552" font-size="11.5" fill="#0f172a">Address</text>
+<text x="780" y="552" font-size="10.5" text-anchor="end" fill="#64748b">TEXT</text>
+<text x="535.0" y="574" font-size="11.5" fill="#0f172a">Phone</text>
+<text x="780" y="574" font-size="10.5" text-anchor="end" fill="#64748b">TEXT</text>
+<rect x="526" y="581" width="263" height="22" fill="#f1f5f9"/>
+<text x="535.0" y="596" font-size="11.5" fill="#0f172a">BirthYear</text>
+<text x="780" y="596" font-size="10.5" text-anchor="end" fill="#64748b">INTEGER</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="1005" y="95" width="265" height="130" rx="7" ry="7" fill="#ffffff" stroke="#334155" stroke-width="1.3"/>
+<path d="M 1005 129 L 1005 102 Q 1005 95 1012 95 L 1263 95 Q 1270 95 1270 102 L 1270 129 Z" fill="#1e3a5f"/>
+<text x="1016" y="117" font-size="13" font-weight="700" fill="#ffffff">Orders</text>
+<text x="1260" y="116" font-size="10.5" text-anchor="end" fill="#cbd5e1">60 kayıt</text>
+<rect x="1015" y="133" width="23" height="14" rx="3" fill="#fef3c7"/>
+<text x="1026.5" y="143.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#92400e">PK</text>
+<text x="1044.0" y="144" font-size="11.5" fill="#0f172a">OrderID</text>
+<text x="1260" y="144" font-size="10.5" text-anchor="end" fill="#64748b">INTEGER</text>
+<rect x="1006" y="151" width="263" height="22" fill="#f1f5f9"/>
+<rect x="1015" y="155" width="30" height="14" rx="3" fill="#dbeafe"/>
+<text x="1029.8" y="165.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1e40af">FK?</text>
+<text x="1050.5" y="166" font-size="11.5" fill="#0f172a">ClientNumber</text>
+<text x="1260" y="166" font-size="10.5" text-anchor="end" fill="#64748b">INTEGER</text>
+<rect x="1015" y="177" width="23" height="14" rx="3" fill="#dbeafe"/>
+<text x="1026.5" y="187.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1e40af">FK</text>
+<text x="1044.0" y="188" font-size="11.5" fill="#0f172a">EmployeeID</text>
+<text x="1260" y="188" font-size="10.5" text-anchor="end" fill="#64748b">INTEGER</text>
+<rect x="1006" y="195" width="263" height="22" fill="#f1f5f9"/>
+<text x="1015.0" y="210" font-size="11.5" fill="#0f172a">OrderDate</text>
+<text x="1260" y="210" font-size="10.5" text-anchor="end" fill="#64748b">TEXT</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="1485" y="95" width="265" height="130" rx="7" ry="7" fill="#ffffff" stroke="#334155" stroke-width="1.3"/>
+<path d="M 1485 129 L 1485 102 Q 1485 95 1492 95 L 1743 95 Q 1750 95 1750 102 L 1750 129 Z" fill="#1e3a5f"/>
+<text x="1496" y="117" font-size="13" font-weight="700" fill="#ffffff">OrderDetails</text>
+<text x="1740" y="116" font-size="10.5" text-anchor="end" fill="#cbd5e1">160 kayıt</text>
+<rect x="1495" y="133" width="42" height="14" rx="3" fill="#fef3c7"/>
+<text x="1516.2" y="143.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#92400e">PK/FK</text>
+<text x="1543.5" y="144" font-size="11.5" fill="#0f172a">OrderID</text>
+<text x="1740" y="144" font-size="10.5" text-anchor="end" fill="#64748b">INTEGER</text>
+<rect x="1486" y="151" width="263" height="22" fill="#f1f5f9"/>
+<rect x="1495" y="155" width="49" height="14" rx="3" fill="#fef3c7"/>
+<text x="1519.5" y="165.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#92400e">PK/FK?</text>
+<text x="1550.0" y="166" font-size="11.5" fill="#0f172a">ProductID</text>
+<text x="1740" y="166" font-size="10.5" text-anchor="end" fill="#64748b">INTEGER</text>
+<text x="1495.0" y="188" font-size="11.5" fill="#0f172a">Quantity</text>
+<text x="1740" y="188" font-size="10.5" text-anchor="end" fill="#64748b">INTEGER</text>
+<rect x="1486" y="195" width="263" height="22" fill="#f1f5f9"/>
+<text x="1495.0" y="210" font-size="11.5" fill="#0f172a">UnitPrice</text>
+<text x="1740" y="210" font-size="10.5" text-anchor="end" fill="#64748b">REAL</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="1485" y="277" width="265" height="152" rx="7" ry="7" fill="#ffffff" stroke="#334155" stroke-width="1.3"/>
+<path d="M 1485 311 L 1485 284 Q 1485 277 1492 277 L 1743 277 Q 1750 277 1750 284 L 1750 311 Z" fill="#1e3a5f"/>
+<text x="1496" y="299" font-size="13" font-weight="700" fill="#ffffff">Invoices</text>
+<text x="1740" y="298" font-size="10.5" text-anchor="end" fill="#cbd5e1">45 kayıt</text>
+<rect x="1495" y="315" width="23" height="14" rx="3" fill="#fef3c7"/>
+<text x="1506.5" y="325.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#92400e">PK</text>
+<text x="1524.0" y="326" font-size="11.5" fill="#0f172a">InvoiceID</text>
+<text x="1740" y="326" font-size="10.5" text-anchor="end" fill="#64748b">INTEGER</text>
+<rect x="1486" y="333" width="263" height="22" fill="#f1f5f9"/>
+<rect x="1495" y="337" width="30" height="14" rx="3" fill="#dbeafe"/>
+<text x="1509.8" y="347.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1e40af">FK?</text>
+<text x="1530.5" y="348" font-size="11.5" fill="#0f172a">OrderID</text>
+<text x="1740" y="348" font-size="10.5" text-anchor="end" fill="#64748b">INTEGER</text>
+<rect x="1495" y="359" width="30" height="14" rx="3" fill="#dbeafe"/>
+<text x="1509.8" y="369.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1e40af">FK?</text>
+<text x="1530.5" y="370" font-size="11.5" fill="#0f172a">BuyerID</text>
+<text x="1740" y="370" font-size="10.5" text-anchor="end" fill="#64748b">INTEGER</text>
+<rect x="1486" y="377" width="263" height="22" fill="#f1f5f9"/>
+<text x="1495.0" y="392" font-size="11.5" fill="#0f172a">Amount</text>
+<text x="1740" y="392" font-size="10.5" text-anchor="end" fill="#64748b">REAL</text>
+<text x="1495.0" y="414" font-size="11.5" fill="#0f172a">InvoiceDate</text>
+<text x="1740" y="414" font-size="10.5" text-anchor="end" fill="#64748b">TEXT</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="1965" y="95" width="265" height="152" rx="7" ry="7" fill="#ffffff" stroke="#334155" stroke-width="1.3"/>
+<path d="M 1965 129 L 1965 102 Q 1965 95 1972 95 L 2223 95 Q 2230 95 2230 102 L 2230 129 Z" fill="#1e3a5f"/>
+<text x="1976" y="117" font-size="13" font-weight="700" fill="#ffffff">Returns</text>
+<text x="2220" y="116" font-size="10.5" text-anchor="end" fill="#cbd5e1">12 kayıt</text>
+<rect x="1975" y="133" width="23" height="14" rx="3" fill="#fef3c7"/>
+<text x="1986.5" y="143.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#92400e">PK</text>
+<text x="2004.0" y="144" font-size="11.5" fill="#0f172a">ReturnID</text>
+<text x="2220" y="144" font-size="10.5" text-anchor="end" fill="#64748b">INTEGER</text>
+<rect x="1966" y="151" width="263" height="22" fill="#f1f5f9"/>
+<rect x="1975" y="155" width="30" height="14" rx="3" fill="#dbeafe"/>
+<text x="1989.8" y="165.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1e40af">FK?</text>
+<text x="2010.5" y="166" font-size="11.5" fill="#0f172a">OrderID</text>
+<text x="2220" y="166" font-size="10.5" text-anchor="end" fill="#64748b">INTEGER</text>
+<rect x="1975" y="177" width="30" height="14" rx="3" fill="#dbeafe"/>
+<text x="1989.8" y="187.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1e40af">FK?</text>
+<text x="2010.5" y="188" font-size="11.5" fill="#0f172a">ProductID</text>
+<text x="2220" y="188" font-size="10.5" text-anchor="end" fill="#64748b">INTEGER</text>
+<rect x="1966" y="195" width="263" height="22" fill="#f1f5f9"/>
+<text x="1975.0" y="210" font-size="11.5" fill="#0f172a">Reason</text>
+<text x="2220" y="210" font-size="10.5" text-anchor="end" fill="#64748b">TEXT</text>
+<text x="1975.0" y="232" font-size="11.5" fill="#0f172a">ReturnDate</text>
+<text x="2220" y="232" font-size="10.5" text-anchor="end" fill="#64748b">TEXT</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="1965" y="299" width="265" height="152" rx="7" ry="7" fill="#ffffff" stroke="#334155" stroke-width="1.3"/>
+<path d="M 1965 333 L 1965 306 Q 1965 299 1972 299 L 2223 299 Q 2230 299 2230 306 L 2230 333 Z" fill="#1e3a5f"/>
+<text x="1976" y="321" font-size="13" font-weight="700" fill="#ffffff">Shipments</text>
+<text x="2220" y="320" font-size="10.5" text-anchor="end" fill="#cbd5e1">123 kayıt</text>
+<rect x="1975" y="337" width="23" height="14" rx="3" fill="#fef3c7"/>
+<text x="1986.5" y="347.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#92400e">PK</text>
+<text x="2004.0" y="348" font-size="11.5" fill="#0f172a">ShipmentID</text>
+<text x="2220" y="348" font-size="10.5" text-anchor="end" fill="#64748b">INTEGER</text>
+<rect x="1966" y="355" width="263" height="22" fill="#f1f5f9"/>
+<rect x="1975" y="359" width="23" height="14" rx="3" fill="#dbeafe"/>
+<text x="1986.5" y="369.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1e40af">FK</text>
+<text x="2004.0" y="370" font-size="11.5" fill="#0f172a">OrderID</text>
+<text x="2220" y="370" font-size="10.5" text-anchor="end" fill="#64748b">INTEGER</text>
+<rect x="1975" y="381" width="23" height="14" rx="3" fill="#dbeafe"/>
+<text x="1986.5" y="391.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1e40af">FK</text>
+<text x="2004.0" y="392" font-size="11.5" fill="#0f172a">ProductID</text>
+<text x="2220" y="392" font-size="10.5" text-anchor="end" fill="#64748b">INTEGER</text>
+<rect x="1966" y="399" width="263" height="22" fill="#f1f5f9"/>
+<text x="1975.0" y="414" font-size="11.5" fill="#0f172a">Carrier</text>
+<text x="2220" y="414" font-size="10.5" text-anchor="end" fill="#64748b">TEXT</text>
+<text x="1975.0" y="436" font-size="11.5" fill="#0f172a">ShipDate</text>
+<text x="2220" y="436" font-size="10.5" text-anchor="end" fill="#64748b">TEXT</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="2445" y="95" width="265" height="86" rx="7" ry="7" fill="#ffffff" stroke="#334155" stroke-width="1.3"/>
+<path d="M 2445 129 L 2445 102 Q 2445 95 2452 95 L 2703 95 Q 2710 95 2710 102 L 2710 129 Z" fill="#1e3a5f"/>
+<text x="2456" y="117" font-size="13" font-weight="700" fill="#ffffff">ArchiveNotes</text>
+<text x="2700" y="116" font-size="10.5" text-anchor="end" fill="#cbd5e1">0 kayıt</text>
+<rect x="2455" y="133" width="23" height="14" rx="3" fill="#fef3c7"/>
+<text x="2466.5" y="143.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#92400e">PK</text>
+<text x="2484.0" y="144" font-size="11.5" fill="#0f172a">NoteID</text>
+<text x="2700" y="144" font-size="10.5" text-anchor="end" fill="#64748b">INTEGER</text>
+<rect x="2446" y="151" width="263" height="22" fill="#f1f5f9"/>
+<text x="2455.0" y="166" font-size="11.5" fill="#0f172a">Content</text>
+<text x="2700" y="166" font-size="10.5" text-anchor="end" fill="#64748b">TEXT</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="2445" y="233" width="265" height="130" rx="7" ry="7" fill="#ffffff" stroke="#334155" stroke-width="1.3"/>
+<path d="M 2445 267 L 2445 240 Q 2445 233 2452 233 L 2703 233 Q 2710 233 2710 240 L 2710 267 Z" fill="#1e3a5f"/>
+<text x="2456" y="255" font-size="13" font-weight="700" fill="#ffffff">AuditLog</text>
+<text x="2700" y="254" font-size="10.5" text-anchor="end" fill="#cbd5e1">40 kayıt</text>
+<rect x="2455" y="271" width="23" height="14" rx="3" fill="#fef3c7"/>
+<text x="2466.5" y="281.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#92400e">PK</text>
+<text x="2484.0" y="282" font-size="11.5" fill="#0f172a">LogID</text>
+<text x="2700" y="282" font-size="10.5" text-anchor="end" fill="#64748b">INTEGER</text>
+<rect x="2446" y="289" width="263" height="22" fill="#f1f5f9"/>
+<text x="2455.0" y="304" font-size="11.5" fill="#0f172a">UserLevel</text>
+<text x="2700" y="304" font-size="10.5" text-anchor="end" fill="#64748b">INTEGER</text>
+<text x="2455.0" y="326" font-size="11.5" fill="#0f172a">Action</text>
+<text x="2700" y="326" font-size="10.5" text-anchor="end" fill="#64748b">TEXT</text>
+<rect x="2446" y="333" width="263" height="22" fill="#f1f5f9"/>
+<text x="2455.0" y="348" font-size="11.5" fill="#0f172a">CreatedAt</text>
+<text x="2700" y="348" font-size="10.5" text-anchor="end" fill="#64748b">TEXT</text>
+</g>
+<rect x="348.6" y="135.5" width="137.8" height="29" rx="6" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.1" fill-opacity="0.96"/>
+<text x="417.5" y="147.5" font-size="10" font-weight="700" text-anchor="middle" fill="#1d4ed8">1:N | %100</text>
+<text x="417.5" y="159.5" font-size="9.5" text-anchor="middle" fill="#64748b">CategoryID→CategoryID</text>
+<rect x="588.6" y="228.2" width="137.8" height="29" rx="6" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.1" fill-opacity="0.96"/>
+<text x="657.5" y="240.2" font-size="10" font-weight="700" text-anchor="middle" fill="#1d4ed8">1:N | %100</text>
+<text x="657.5" y="252.2" font-size="9.5" text-anchor="middle" fill="#64748b">EmployeeID→EmployeeID</text>
+<rect x="1326.0" y="141.0" width="103.0" height="29" rx="6" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.1" fill-opacity="0.96"/>
+<text x="1377.5" y="153.0" font-size="10" font-weight="700" text-anchor="middle" fill="#1d4ed8">1:N | %100</text>
+<text x="1377.5" y="165.0" font-size="9.5" text-anchor="middle" fill="#64748b">OrderID→OrderID</text>
+<rect x="1748.0" y="248.5" width="219.0" height="29" rx="6" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.1" fill-opacity="0.96"/>
+<text x="1857.5" y="260.5" font-size="10" font-weight="700" text-anchor="middle" fill="#1d4ed8">1:N | %100</text>
+<text x="1857.5" y="272.5" font-size="9.5" text-anchor="middle" fill="#64748b">OrderID+ProductID→OrderID+ProductID</text>
+<rect x="348.6" y="488.5" width="137.8" height="29" rx="6" fill="#ffffff" stroke="#0f766e" stroke-width="1.1" fill-opacity="0.96"/>
+<text x="417.5" y="500.5" font-size="10" font-weight="700" text-anchor="middle" fill="#0f766e">1:1 | %92</text>
+<text x="417.5" y="512.5" font-size="9.5" text-anchor="middle" fill="#64748b">EmployeeID→EmployeeID</text>
+<rect x="1326.0" y="237.5" width="103.0" height="29" rx="6" fill="#ffffff" stroke="#0f766e" stroke-width="1.1" fill-opacity="0.96"/>
+<text x="1377.5" y="249.5" font-size="10" font-weight="700" text-anchor="middle" fill="#0f766e">1:1 | %92</text>
+<text x="1377.5" y="261.5" font-size="9.5" text-anchor="middle" fill="#64748b">OrderID→OrderID</text>
+<rect x="1074.4" y="79.2" width="126.2" height="29" rx="6" fill="#ffffff" stroke="#0f766e" stroke-width="1.1" fill-opacity="0.96"/>
+<text x="1137.5" y="91.2" font-size="10" font-weight="700" text-anchor="middle" fill="#0f766e">1:N | %92</text>
+<text x="1137.5" y="103.2" font-size="9.5" text-anchor="middle" fill="#64748b">ProductID→ProductID</text>
+<rect x="1748.0" y="146.5" width="219.0" height="29" rx="6" fill="#ffffff" stroke="#0f766e" stroke-width="1.1" fill-opacity="0.96"/>
+<text x="1857.5" y="158.5" font-size="10" font-weight="700" text-anchor="middle" fill="#0f766e">1:1 | %92</text>
+<text x="1857.5" y="170.5" font-size="9.5" text-anchor="middle" fill="#64748b">OrderID+ProductID→OrderID+ProductID</text>
+<rect x="371.8" y="306.5" width="91.4" height="29" rx="6" fill="#ffffff" stroke="#0f766e" stroke-width="1.1" fill-opacity="0.96"/>
+<text x="417.5" y="318.5" font-size="10" font-weight="700" text-anchor="middle" fill="#0f766e">1:N | %90</text>
+<text x="417.5" y="330.5" font-size="9.5" text-anchor="middle" fill="#64748b">Code→CityCode</text>
+<rect x="822.8" y="243.0" width="149.4" height="29" rx="6" fill="#ffffff" stroke="#0f766e" stroke-width="1.1" fill-opacity="0.96"/>
+<text x="897.5" y="255.0" font-size="10" font-weight="700" text-anchor="middle" fill="#0f766e">1:N | %90</text>
+<text x="897.5" y="267.0" font-size="9.5" text-anchor="middle" fill="#64748b">CustomerID→ClientNumber</text>
+<rect x="1077.3" y="414.8" width="120.4" height="29" rx="6" fill="#ffffff" stroke="#0f766e" stroke-width="1.1" fill-opacity="0.96"/>
+<text x="1137.5" y="426.8" font-size="10" font-weight="700" text-anchor="middle" fill="#0f766e">1:N | %89</text>
+<text x="1137.5" y="438.8" font-size="9.5" text-anchor="middle" fill="#64748b">CustomerID→BuyerID</text>
+<rect x="306.0" y="445.0" width="132.0" height="29" rx="6" fill="#ffffff" stroke="#0f766e" stroke-width="1.1" fill-opacity="0.96"/>
+<text x="372.0" y="457.0" font-size="10" font-weight="700" text-anchor="middle" fill="#0f766e">1:N | %80</text>
+<text x="372.0" y="469.0" font-size="9.5" text-anchor="middle" fill="#64748b">EmployeeID→ManagerID</text>
+</svg>

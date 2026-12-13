@@ -1,0 +1,107 @@
+%% Mermaid erDiagram (https://mermaid-drawing.com/ uzerinde acilabilir)
+erDiagram
+    ArchiveNotes {
+        INTEGER NoteID PK
+        TEXT Content
+    }
+    AuditLog {
+        INTEGER LogID PK
+        INTEGER UserLevel
+        TEXT Action
+        TEXT CreatedAt
+    }
+    Categories {
+        INTEGER CategoryID PK
+        TEXT CategoryName
+    }
+    Cities {
+        TEXT Code PK
+        TEXT CityName
+        TEXT Region
+    }
+    Customers {
+        INTEGER CustomerID PK
+        TEXT Name
+        TEXT Email
+        TEXT CityCode
+    }
+    EmployeeDetails {
+        INTEGER EmployeeID PK
+        TEXT Address
+        TEXT Phone
+        INTEGER BirthYear
+    }
+    Employees {
+        INTEGER EmployeeID PK
+        TEXT FirstName
+        TEXT LastName
+        TEXT Title
+        INTEGER ManagerID
+    }
+    Invoices {
+        INTEGER InvoiceID PK
+        INTEGER OrderID
+        INTEGER BuyerID
+        REAL Amount
+        TEXT InvoiceDate
+    }
+    OrderDetails {
+        INTEGER OrderID PK
+        INTEGER ProductID PK
+        INTEGER Quantity
+        REAL UnitPrice
+    }
+    Orders {
+        INTEGER OrderID PK
+        INTEGER ClientNumber
+        INTEGER EmployeeID
+        TEXT OrderDate
+    }
+    Products {
+        INTEGER ProductID PK
+        TEXT ProductName
+        INTEGER CategoryID
+        REAL UnitPrice
+        INTEGER Stock
+    }
+    Returns {
+        INTEGER ReturnID PK
+        INTEGER OrderID
+        INTEGER ProductID
+        TEXT Reason
+        TEXT ReturnDate
+    }
+    Shipments {
+        INTEGER ShipmentID PK
+        INTEGER OrderID
+        INTEGER ProductID
+        TEXT Carrier
+        TEXT ShipDate
+    }
+    Categories ||--o{ Products : "CategoryID->CategoryID (1:N, %100, tanimli)"
+    Employees ||--o{ Orders : "EmployeeID->EmployeeID (1:N, %100, tanimli)"
+    Orders ||--o{ OrderDetails : "OrderID->OrderID (1:N, %100, tanimli)"
+    OrderDetails ||--o{ Shipments : "OrderID+ProductID->OrderID+ProductID (1:N, %100, tanimli)"
+    Employees ||--|| EmployeeDetails : "EmployeeID->EmployeeID (1:1, %92, kesfedilen)"
+    Orders ||--|| Invoices : "OrderID->OrderID (1:1, %92, kesfedilen)"
+    Products ||--o{ OrderDetails : "ProductID->ProductID (1:N, %92, kesfedilen)"
+    OrderDetails ||--|| Returns : "OrderID+ProductID->OrderID+ProductID (1:1, %92, kesfedilen)"
+    Cities ||--o{ Customers : "Code->CityCode (1:N, %90, kesfedilen)"
+    Customers ||--o{ Orders : "CustomerID->ClientNumber (1:N, %90, kesfedilen)"
+    Customers ||--o{ Invoices : "CustomerID->BuyerID (1:N, %89, kesfedilen)"
+    Employees ||--o{ Employees : "EmployeeID->ManagerID (1:N, %80, kesfedilen)"
+
+%% Alternatif: graph TD bicimi
+%% graph TD
+%%     Categories -->|"1:N %100"| Products
+%%     Employees -->|"1:N %100"| Orders
+%%     Orders -->|"1:N %100"| OrderDetails
+%%     OrderDetails -->|"1:N %100"| Shipments
+%%     Employees -.->|"1:1 %92"| EmployeeDetails
+%%     Orders -.->|"1:1 %92"| Invoices
+%%     Products -.->|"1:N %92"| OrderDetails
+%%     OrderDetails -.->|"1:1 %92"| Returns
+%%     Cities -.->|"1:N %90"| Customers
+%%     Customers -.->|"1:N %90"| Orders
+%%     Customers -.->|"1:N %89"| Invoices
+%%     Employees -.->|"1:N %80"| Employees

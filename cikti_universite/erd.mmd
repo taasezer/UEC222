@@ -1,0 +1,68 @@
+%% Mermaid erDiagram (https://mermaid-drawing.com/ uzerinde acilabilir)
+erDiagram
+    Courses {
+        TEXT CourseCode PK
+        TEXT CourseTitle
+        TEXT DeptCode
+        INTEGER Credits
+    }
+    Departments {
+        TEXT DeptCode PK
+        TEXT DeptName
+        TEXT FacultyRef
+    }
+    Enrollments {
+        INTEGER StudentID PK
+        TEXT CourseCode PK
+        INTEGER SemesterNo
+        REAL GradePoint
+    }
+    Faculties {
+        TEXT FacultyCode PK
+        TEXT FacultyName
+    }
+    Instructors {
+        INTEGER InstructorID PK
+        TEXT FullName
+        TEXT DeptCode
+    }
+    LibraryLoans {
+        INTEGER LoanID PK
+        INTEGER BorrowerID
+        TEXT BookTitle
+        TEXT LoanDate
+    }
+    StudentProfiles {
+        INTEGER StudentID PK
+        TEXT Email
+        TEXT City
+        REAL GPA
+    }
+    Students {
+        INTEGER StudentID PK
+        TEXT FullName
+        TEXT DeptCode
+        INTEGER AdvisorID
+        INTEGER EnrollmentYear
+    }
+    Departments ||--o{ Students : "DeptCode->DeptCode (1:N, %100, tanimli)"
+    Faculties ||--o{ Departments : "FacultyCode->FacultyRef (1:N, %88, tanimli)"
+    Courses ||--o{ Enrollments : "CourseCode->CourseCode (1:N, %92, kesfedilen)"
+    Departments ||--o{ Courses : "DeptCode->DeptCode (1:N, %92, kesfedilen)"
+    Departments ||--o{ Instructors : "DeptCode->DeptCode (1:N, %92, kesfedilen)"
+    Students ||--o{ Enrollments : "StudentID->StudentID (1:N, %92, kesfedilen)"
+    Students ||--|| StudentProfiles : "StudentID->StudentID (1:1, %92, kesfedilen)"
+    Instructors ||--o{ Students : "InstructorID->AdvisorID (1:N, %60, kesfedilen)"
+    Students ||--o{ LibraryLoans : "StudentID->BorrowerID (1:N, %54, kesfedilen)"
+
+%% Alternatif: graph TD bicimi
+%% graph TD
+%%     Departments -->|"1:N %100"| Students
+%%     Faculties -->|"1:N %88"| Departments
+%%     Courses -.->|"1:N %92"| Enrollments
+%%     Departments -.->|"1:N %92"| Courses
+%%     Departments -.->|"1:N %92"| Instructors
+%%     Students -.->|"1:N %92"| Enrollments
+%%     Students -.->|"1:1 %92"| StudentProfiles
+%%     Instructors -.->|"1:N %60"| Students
+%%     Students -.->|"1:N %54"| LibraryLoans

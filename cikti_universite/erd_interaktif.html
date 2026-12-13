@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>İnteraktif Veritabanı ERD — universite_ornek.db</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; background: #f1f5f9; color: #0f172a; display: flex; flex-direction: column; height: 100vh; }
+  header { background: #1e3a5f; color: #fff; padding: 10px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  header h1 { margin: 0; font-size: 16px; }
+  .toolbar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: 12.5px; }
+  .toolbar label { display: flex; align-items: center; gap: 4px; background: rgba(255,255,255,0.12); padding: 4px 9px; border-radius: 6px; cursor: pointer; }
+  .toolbar button { background: #3b82f6; color: #fff; border: none; padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 12.5px; }
+  .toolbar button:hover { background: #2563eb; }
+  .main { display: flex; flex: 1; min-height: 0; }
+  .canvas-wrap { flex: 1; overflow: auto; background: #f8fafc; position: relative; }
+  svg { display: block; }
+  .table-group { cursor: grab; }
+  .table-group.selected rect.box { stroke: #f59e0b; stroke-width: 2.6; }
+  .edge-hit { cursor: pointer; }
+  .edge-label { cursor: pointer; }
+  aside { width: 390px; background: #fff; border-left: 1px solid #cbd5e1; padding: 16px; overflow-y: auto; }
+  aside h2 { margin: 0 0 8px 0; font-size: 15px; color: #1e3a5f; }
+  .badge { display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 11px; font-weight: 700; margin-right: 4px; }
+  .b-def { background: #dbeafe; color: #1e40af; }
+  .b-disc { background: #ccfbf1; color: #0f766e; }
+  .b-pk { background: #fef3c7; color: #92400e; }
+  table.detail { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 10px; }
+  table.detail th, table.detail td { border-bottom: 1px solid #e2e8f0; padding: 5px 6px; text-align: left; }
+  table.detail th { background: #f8fafc; color: #475569; font-weight: 600; }
+  .kv { display: grid; grid-template-columns: 140px 1fr; gap: 5px 8px; font-size: 12.5px; margin: 10px 0; }
+  .kv div.k { color: #64748b; }
+  .bar-wrap { background: #e2e8f0; height: 8px; border-radius: 4px; overflow: hidden; margin-top: 3px; }
+  .bar-fill { height: 100%; background: #0f766e; }
+  .muted { color: #64748b; font-size: 12.5px; }
+  pre.sql-box { background: #0f172a; color: #e2e8f0; padding: 10px; border-radius: 6px; font-size: 11px; overflow-x: auto; max-height: 260px; white-space: pre-wrap; word-break: break-word; }
+  .btn-sm { background: #0f766e; color: #fff; border: none; padding: 4px 10px; border-radius: 5px; cursor: pointer; font-size: 11.5px; }
+  .warn-box { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; padding: 8px; border-radius: 6px; font-size: 12px; margin: 8px 0; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>İnteraktif Veritabanı İlişki Diyagramı (ERD)</h1>
+    <div style="font-size:12px;color:#cbd5e1">UEC222 Dönem Projesi — Taha Sezer (240609065)</div>
+  </div>
+  <div class="toolbar">
+    <label><input type="checkbox" id="chkDefined" checked> Tanımlı FK (Düz mavi)</label>
+    <label><input type="checkbox" id="chkDiscovered" checked> Keşfedilen İlişkiler (Kesikli yeşil)</label>
+    <button onclick="showOverview()">Genel Özet / SQL</button>
+    <button onclick="zoom(1.15)">Yakınlaştır +</button>
+    <button onclick="zoom(0.87)">Uzaklaştır -</button>
+    <button onclick="resetView()">Sıfırla</button>
+  </div>
+</header>
+<div class="main">
+  <div class="canvas-wrap"><svg id="erdSvg"></svg></div>
+  <aside id="inspector">
+    <h2>Detay Paneli</h2>
+    <p class="muted">Kolon istatistiklerini görmek için diyagramda bir <b>tabloya</b>, güven skoru dökümünü görmek için bir <b>ilişki çizgisine</b> tıklayın. Tablo kutularını sürükleyerek yerlerini değiştirebilirsiniz.</p>
+    <div id="summaryStats"></div>
+  </aside>
+</div>
+<script>
+const DATA = {"db_name": "universite_ornek.db", "dialect": "SQLITE", "width": 2275, "height": 696, "tables": {"Courses": {"name": "Courses", "row_count": 10, "pk": ["CourseCode"], "fks": [], "uniques": [], "box": {"x": 1005, "y": 95, "w": 265, "h": 130, "header_h": 34, "row_h": 22, "level": 2}, "columns": [{"name": "CourseCode", "type": "TEXT", "affinity": "TEXT", "kind": "text", "badges": ["PK"], "notnull": false, "null_count": 0, "distinct_count": 10, "has_duplicates": false, "min": "BM101", "max": "YM205"}, {"name": "CourseTitle", "type": "TEXT", "affinity": "TEXT", "kind": "text", "badges": [], "notnull": true, "null_count": 0, "distinct_count": 10, "has_duplicates": false, "min": "Devre Analizi", "max": "Yoneylem Arastirmasi"}, {"name": "DeptCode", "type": "TEXT", "affinity": "TEXT", "kind": "text", "badges": ["FK?"], "notnull": false, "null_count": 0, "distinct_count": 7, "has_duplicates": true, "min": "BM", "max": "YM"}, {"name": "Credits", "type": "INTEGER", "affinity": "INTEGER", "kind": "integer", "badges": [], "notnull": false, "null_count": 0, "distinct_count": 2, "has_duplicates": true, "min": "3", "max": "4"}]}, "Departments": {"name": "Departments", "row_count": 8, "pk": ["DeptCode"], "fks": ["(FacultyRef) -> Faculties(FacultyCode)"], "uniques": [], "box": {"x": 525, "y": 95, "w": 265, "h": 108, "header_h": 34, "row_h": 22, "level": 1}, "columns": [{"name": "DeptCode", "type": "TEXT", "affinity": "TEXT", "kind": "text", "badges": ["PK"], "notnull": false, "null_count": 0, "distinct_count": 8, "has_duplicates": false, "min": "BM", "max": "YM"}, {"name": "DeptName", "type": "TEXT", "affinity": "TEXT", "kind": "text", "badges": [], "notnull": true, "null_count": 0, "distinct_count": 8, "has_duplicates": false, "min": "Bilgisayar Muhendisligi", "max": "Yazilim Muhendisligi"}, {"name": "FacultyRef", "type": "TEXT", "affinity": "TEXT", "kind": "text", "badges": ["FK"], "notnull": false, "null_count": 0, "distinct_count": 3, "has_duplicates": true, "min": "FEN", "max": "MUH"}]}, "Enrollments": {"name": "Enrollments", "row_count": 178, "pk": ["StudentID", "CourseCode"], "fks": [], "uniques": [], "box": {"x": 1965, "y": 95, "w": 265, "h": 130, "header_h": 34, "row_h": 22, "level": 4}, "columns": [{"name": "StudentID", "type": "INTEGER", "affinity": "INTEGER", "kind": "integer", "badges": ["PK", "FK?"], "notnull": true, "null_count": 0, "distinct_count": 45, "has_duplicates": true, "min": "240609001", "max": "240609045"}, {"name": "CourseCode", "type": "TEXT", "affinity": "TEXT", "kind": "text", "badges": ["PK", "FK?"], "notnull": true, "null_count": 0, "distinct_count": 10, "has_duplicates": true, "min": "BM101", "max": "YM205"}, {"name": "SemesterNo", "type": "INTEGER", "affinity": "INTEGER", "kind": "integer", "badges": [], "notnull": false, "null_count": 0, "distinct_count": 6, "has_duplicates": true, "min": "1", "max": "6"}, {"name": "GradePoint", "type": "REAL", "affinity": "REAL", "kind": "real", "badges": [], "notnull": false, "null_count": 0, "distinct_count": 127, "has_duplicates": true, "min": "1.52", "max": "3.95"}]}, "Faculties": {"name": "Faculties", "row_count": 4, "pk": ["FacultyCode"], "fks": [], "uniques": [], "box": {"x": 45, "y": 95, "w": 265, "h": 86, "header_h": 34, "row_h": 22, "level": 0}, "columns": [{"name": "FacultyCode", "type": "TEXT", "affinity": "TEXT", "kind": "text", "badges": ["PK"], "notnull": false, "null_count": 0, "distinct_count": 4, "has_duplicates": false, "min": "FEN", "max": "TIP"}, {"name": "FacultyName", "type": "TEXT", "affinity": "TEXT", "kind": "text", "badges": [], "notnull": true, "null_count": 0, "distinct_count": 4, "has_duplicates": false, "min": "Fen Fakultesi", "max": "Tip Fakultesi"}]}, "Instructors": {"name": "Instructors", "row_count": 16, "pk": ["InstructorID"], "fks": [], "uniques": [], "box": {"x": 1005, "y": 277, "w": 265, "h": 108, "header_h": 34, "row_h": 22, "level": 2}, "columns": [{"name": "InstructorID", "type": "INTEGER", "affinity": "INTEGER", "kind": "integer", "badges": ["PK"], "notnull": false, "null_count": 0, "distinct_count": 16, "has_duplicates": false, "min": "201", "max": "216"}, {"name": "FullName", "type": "TEXT", "affinity": "TEXT", "kind": "text", "badges": [], "notnull": true, "null_count": 0, "distinct_count": 16, "has_duplicates": false, "min": "Dr. Ali Yilmaz", "max": "Dr. Zeynep Yilmaz"}, {"name": "DeptCode", "type": "TEXT", "affinity": "TEXT", "kind": "text", "badges": ["FK?"], "notnull": false, "null_count": 0, "distinct_count": 8, "has_duplicates": true, "min": "BM", "max": "YM"}]}, "LibraryLoans": {"name": "LibraryLoans", "row_count": 30, "pk": ["LoanID"], "fks": [], "uniques": [], "box": {"x": 1965, "y": 277, "w": 265, "h": 130, "header_h": 34, "row_h": 22, "level": 4}, "columns": [{"name": "LoanID", "type": "INTEGER", "affinity": "INTEGER", "kind": "integer", "badges": ["PK"], "notnull": false, "null_count": 0, "distinct_count": 30, "has_duplicates": false, "min": "5001", "max": "5030"}, {"name": "BorrowerID", "type": "INTEGER", "affinity": "INTEGER", "kind": "integer", "badges": ["FK?"], "notnull": false, "null_count": 0, "distinct_count": 25, "has_duplicates": true, "min": "240609001", "max": "240609025"}, {"name": "BookTitle", "type": "TEXT", "affinity": "TEXT", "kind": "text", "badges": [], "notnull": false, "null_count": 0, "distinct_count": 30, "has_duplicates": false, "min": "Ders Kitabi #1", "max": "Ders Kitabi #9"}, {"name": "LoanDate", "type": "TEXT", "affinity": "TEXT", "kind": "date", "badges": [], "notnull": false, "null_count": 0, "distinct_count": 30, "has_duplicates": false, "min": "2026-10-01", "max": "2026-11-28"}]}, "StudentProfiles": {"name": "StudentProfiles", "row_count": 40, "pk": ["StudentID"], "fks": [], "uniques": [], "box": {"x": 1965, "y": 459, "w": 265, "h": 130, "header_h": 34, "row_h": 22, "level": 4}, "columns": [{"name": "StudentID", "type": "INTEGER", "affinity": "INTEGER", "kind": "integer", "badges": ["PK", "FK?"], "notnull": false, "null_count": 0, "distinct_count": 40, "has_duplicates": false, "min": "240609001", "max": "240609040"}, {"name": "Email", "type": "TEXT", "affinity": "TEXT", "kind": "text", "badges": [], "notnull": false, "null_count": 0, "distinct_count": 40, "has_duplicates": false, "min": "ogr240609001@uni.edu.tr", "max": "ogr240609040@uni.edu.tr"}, {"name": "City", "type": "TEXT", "affinity": "TEXT", "kind": "text", "badges": [], "notnull": false, "null_count": 0, "distinct_count": 8, "has_duplicates": true, "min": "Adana", "max": "Trabzon"}, {"name": "GPA", "type": "REAL", "affinity": "REAL", "kind": "real", "badges": [], "notnull": false, "null_count": 0, "distinct_count": 35, "has_duplicates": true, "min": "2.01", "max": "3.99"}]}, "Students": {"name": "Students", "row_count": 45, "pk": ["StudentID"], "fks": ["(DeptCode) -> Departments(DeptCode)"], "uniques": [], "box": {"x": 1485, "y": 95, "w": 265, "h": 152, "header_h": 34, "row_h": 22, "level": 3}, "columns": [{"name": "StudentID", "type": "INTEGER", "affinity": "INTEGER", "kind": "integer", "badges": ["PK"], "notnull": false, "null_count": 0, "distinct_count": 45, "has_duplicates": false, "min": "240609001", "max": "240609045"}, {"name": "FullName", "type": "TEXT", "affinity": "TEXT", "kind": "text", "badges": [], "notnull": true, "null_count": 0, "distinct_count": 45, "has_duplicates": false, "min": "Ali Kilic", "max": "Zeynep Yildiz"}, {"name": "DeptCode", "type": "TEXT", "affinity": "TEXT", "kind": "text", "badges": ["FK"], "notnull": false, "null_count": 0, "distinct_count": 8, "has_duplicates": true, "min": "BM", "max": "YM"}, {"name": "AdvisorID", "type": "INTEGER", "affinity": "INTEGER", "kind": "integer", "badges": ["FK?"], "notnull": false, "null_count": 0, "distinct_count": 16, "has_duplicates": true, "min": "201", "max": "216"}, {"name": "EnrollmentYear", "type": "INTEGER", "affinity": "INTEGER", "kind": "integer", "badges": [], "notnull": false, "null_count": 0, "distinct_count": 4, "has_duplicates": true, "min": "2023", "max": "2026"}]}}, "relationships": [{"id": 0, "parent_table": "Departments", "parent_columns": ["DeptCode"], "child_table": "Students", "child_columns": ["DeptCode"], "relationship": "1:N", "confidence": 100.0, "defined": true, "certainty": "Kesin (tanımlı FK)", "decision": "Kabul", "match_rate": 100.0, "coverage": 100.0, "jaccard": 100.0, "orphan_count": 0, "orphan_samples": [], "common_count": 8, "name_similarity": 100.0, "breakdown": {"Kapsama": 35.0, "İsim benzerliği": 20.0, "Veri tipi": 10.0, "Benzersizlik": 15, "PK/FK tanımı": 20}, "penalties": [], "explanation": "ayni tip (TEXT); Students.DeptCode degerlerinin %100'i Departments.DeptCode icinde var; kolon isimleri ayni/es anlamli; veritabaninda FOREIGN KEY olarak tanimli"}, {"id": 1, "parent_table": "Faculties", "parent_columns": ["FacultyCode"], "child_table": "Departments", "child_columns": ["FacultyRef"], "relationship": "1:N", "confidence": 88.0, "defined": true, "certainty": "Kesin (tanımlı FK)", "decision": "Kabul", "match_rate": 100.0, "coverage": 100.0, "jaccard": 75.0, "orphan_count": 0, "orphan_samples": [], "common_count": 3, "name_similarity": 90.0, "breakdown": {"Kapsama": 35.0, "İsim benzerliği": 18.0, "Veri tipi": 10.0, "Benzersizlik": 15, "PK/FK tanımı": 20}, "penalties": [{"reason": "Az ortak değer (<5)", "points": 10}], "explanation": "ayni tip (TEXT); Departments.FacultyRef degerlerinin %100'i Faculties.FacultyCode icinde var; kolon isimleri ayni/es anlamli; veritabaninda FOREIGN KEY olarak tanimli; ceza: Az ortak değer (<5) (-10)"}, {"id": 2, "parent_table": "Courses", "parent_columns": ["CourseCode"], "child_table": "Enrollments", "child_columns": ["CourseCode"], "relationship": "1:N", "confidence": 92.0, "defined": false, "certainty": "Olası – güçlü", "decision": "Kabul", "match_rate": 100.0, "coverage": 100.0, "jaccard": 100.0, "orphan_count": 0, "orphan_samples": [], "common_count": 10, "name_similarity": 100.0, "breakdown": {"Kapsama": 35.0, "İsim benzerliği": 20.0, "Veri tipi": 10.0, "Benzersizlik": 15, "PK/FK tanımı": 12}, "penalties": [], "explanation": "ayni tip (TEXT); Enrollments.CourseCode degerlerinin %100'i Courses.CourseCode icinde var; kolon isimleri ayni/es anlamli; Courses.CourseCode tanimli PRIMARY KEY"}, {"id": 3, "parent_table": "Departments", "parent_columns": ["DeptCode"], "child_table": "Courses", "child_columns": ["DeptCode"], "relationship": "1:N", "confidence": 92.0, "defined": false, "certainty": "Olası – güçlü", "decision": "Kabul", "match_rate": 100.0, "coverage": 100.0, "jaccard": 87.5, "orphan_count": 0, "orphan_samples": [], "common_count": 7, "name_similarity": 100.0, "breakdown": {"Kapsama": 35.0, "İsim benzerliği": 20.0, "Veri tipi": 10.0, "Benzersizlik": 15, "PK/FK tanımı": 12}, "penalties": [], "explanation": "ayni tip (TEXT); Courses.DeptCode degerlerinin %100'i Departments.DeptCode icinde var; kolon isimleri ayni/es anlamli; Departments.DeptCode tanimli PRIMARY KEY"}, {"id": 4, "parent_table": "Departments", "parent_columns": ["DeptCode"], "child_table": "Instructors", "child_columns": ["DeptCode"], "relationship": "1:N", "confidence": 92.0, "defined": false, "certainty": "Olası – güçlü", "decision": "Kabul", "match_rate": 100.0, "coverage": 100.0, "jaccard": 100.0, "orphan_count": 0, "orphan_samples": [], "common_count": 8, "name_similarity": 100.0, "breakdown": {"Kapsama": 35.0, "İsim benzerliği": 20.0, "Veri tipi": 10.0, "Benzersizlik": 15, "PK/FK tanımı": 12}, "penalties": [], "explanation": "ayni tip (TEXT); Instructors.DeptCode degerlerinin %100'i Departments.DeptCode icinde var; kolon isimleri ayni/es anlamli; Departments.DeptCode tanimli PRIMARY KEY"}, {"id": 5, "parent_table": "Students", "parent_columns": ["StudentID"], "child_table": "Enrollments", "child_columns": ["StudentID"], "relationship": "1:N", "confidence": 92.0, "defined": false, "certainty": "Olası – güçlü", "decision": "Kabul", "match_rate": 100.0, "coverage": 100.0, "jaccard": 100.0, "orphan_count": 0, "orphan_samples": [], "common_count": 45, "name_similarity": 100.0, "breakdown": {"Kapsama": 35.0, "İsim benzerliği": 20.0, "Veri tipi": 10.0, "Benzersizlik": 15, "PK/FK tanımı": 12}, "penalties": [], "explanation": "ayni tip (INTEGER); Enrollments.StudentID degerlerinin %100'i Students.StudentID icinde var; kolon isimleri ayni/es anlamli; Students.StudentID tanimli PRIMARY KEY"}, {"id": 6, "parent_table": "Students", "parent_columns": ["StudentID"], "child_table": "StudentProfiles", "child_columns": ["StudentID"], "relationship": "1:1", "confidence": 92.0, "defined": false, "certainty": "Olası – güçlü", "decision": "Kabul", "match_rate": 100.0, "coverage": 100.0, "jaccard": 88.9, "orphan_count": 0, "orphan_samples": [], "common_count": 40, "name_similarity": 100.0, "breakdown": {"Kapsama": 35.0, "İsim benzerliği": 20.0, "Veri tipi": 10.0, "Benzersizlik": 15, "PK/FK tanımı": 12}, "penalties": [], "explanation": "ayni tip (INTEGER); StudentProfiles.StudentID degerlerinin %100'i Students.StudentID icinde var; kolon isimleri ayni/es anlamli; Students.StudentID tanimli PRIMARY KEY"}, {"id": 7, "parent_table": "Instructors", "parent_columns": ["InstructorID"], "child_table": "Students", "child_columns": ["AdvisorID"], "relationship": "1:N", "confidence": 59.5, "defined": false, "certainty": "Olası – zayıf", "decision": "Kabul", "match_rate": 100.0, "coverage": 100.0, "jaccard": 100.0, "orphan_count": 0, "orphan_samples": [], "common_count": 16, "name_similarity": 37.6, "breakdown": {"Kapsama": 35.0, "İsim benzerliği": 7.5, "Veri tipi": 10.0, "Benzersizlik": 15, "PK/FK tanımı": 12}, "penalties": [{"reason": "İsim uyumsuzluğu: kolon adı hedef tabloyu çağrıştırmıyor", "points": 20}], "explanation": "ayni tip (INTEGER); Students.AdvisorID degerlerinin %100'i Instructors.InstructorID icinde var; kolon isimleri benzer degil; Instructors.InstructorID tanimli PRIMARY KEY; ceza: İsim uyumsuzluğu: kolon adı hedef tabloyu çağrıştırmıyor (-20)"}, {"id": 8, "parent_table": "Students", "parent_columns": ["StudentID"], "child_table": "LibraryLoans", "child_columns": ["BorrowerID"], "relationship": "1:N", "confidence": 54.1, "defined": false, "certainty": "Olası – zayıf", "decision": "Kabul", "match_rate": 100.0, "coverage": 100.0, "jaccard": 55.6, "orphan_count": 0, "orphan_samples": [], "common_count": 25, "name_similarity": 10.7, "breakdown": {"Kapsama": 35.0, "İsim benzerliği": 2.1, "Veri tipi": 10.0, "Benzersizlik": 15, "PK/FK tanımı": 12}, "penalties": [{"reason": "İsim uyumsuzluğu: kolon adı hedef tabloyu çağrıştırmıyor", "points": 20}], "explanation": "ayni tip (INTEGER); LibraryLoans.BorrowerID degerlerinin %100'i Students.StudentID icinde var; kolon isimleri benzer degil; Students.StudentID tanimli PRIMARY KEY; ceza: İsim uyumsuzluğu: kolon adı hedef tabloyu çağrıştırmıyor (-20)"}], "warnings": [], "hub_tables": ["Students", "Departments", "Enrollments"], "isolated_tables": [], "self_references": [], "rejected_count": 33, "sql_text": "-- =============================================================================\n-- Otomatik Uretilen FK Onerileri ve JOIN Sorgulari (Lehce: SQLITE)\n-- =============================================================================\n\n-- NOT: SQLite mevcut tabloya dogrudan ALTER TABLE ... ADD FOREIGN KEY desteklemez;\n-- asagidaki standart SQL ifadeleri PostgreSQL/MySQL icin hazirdir ve SQLite'ta\n-- yeni tablo olusturma (CREATE TABLE) tasariminda referans olarak kullanilabilir.\n\n-- [Olası – güçlü | Tür: 1:N | Güven: %92.0]\nALTER TABLE \"Enrollments\" ADD CONSTRAINT \"fk_enrollments_coursecode\" FOREIGN KEY (\"CourseCode\") REFERENCES \"Courses\" (\"CourseCode\");\n\n-- [Olası – güçlü | Tür: 1:N | Güven: %92.0]\nALTER TABLE \"Courses\" ADD CONSTRAINT \"fk_courses_deptcode\" FOREIGN KEY (\"DeptCode\") REFERENCES \"Departments\" (\"DeptCode\");\n\n-- [Olası – güçlü | Tür: 1:N | Güven: %92.0]\nALTER TABLE \"Instructors\" ADD CONSTRAINT \"fk_instructors_deptcode\" FOREIGN KEY (\"DeptCode\") REFERENCES \"Departments\" (\"DeptCode\");\n\n-- [Olası – güçlü | Tür: 1:N | Güven: %92.0]\nALTER TABLE \"Enrollments\" ADD CONSTRAINT \"fk_enrollments_studentid\" FOREIGN KEY (\"StudentID\") REFERENCES \"Students\" (\"StudentID\");\n\n-- [Olası – güçlü | Tür: 1:1 | Güven: %92.0]\nALTER TABLE \"StudentProfiles\" ADD CONSTRAINT \"fk_studentprofiles_studentid\" FOREIGN KEY (\"StudentID\") REFERENCES \"Students\" (\"StudentID\");\n\n-- [Olası – zayıf | Tür: 1:N | Güven: %59.5]\nALTER TABLE \"Students\" ADD CONSTRAINT \"fk_students_advisorid\" FOREIGN KEY (\"AdvisorID\") REFERENCES \"Instructors\" (\"InstructorID\");\n\n-- [Olası – zayıf | Tür: 1:N | Güven: %54.1]\nALTER TABLE \"LibraryLoans\" ADD CONSTRAINT \"fk_libraryloans_borrowerid\" FOREIGN KEY (\"BorrowerID\") REFERENCES \"Students\" (\"StudentID\");\n\n-- =============================================================================\n-- NetworkX ile Bulunan En Uzun Cok-Tablolu JOIN Ornegi\n-- =============================================================================\n-- En kisa JOIN yolu (3 adim): Courses -> Departments -> Students -> StudentProfiles\nSELECT *\nFROM \"Courses\"\nINNER JOIN \"Departments\" ON \"Courses\".\"DeptCode\" = \"Departments\".\"DeptCode\"  -- 1:N (keşfedilen %92)\nINNER JOIN \"Students\" ON \"Departments\".\"DeptCode\" = \"Students\".\"DeptCode\"  -- 1:N (tanımlı FK)\nINNER JOIN \"StudentProfiles\" ON \"Students\".\"StudentID\" = \"StudentProfiles\".\"StudentID\"  -- 1:1 (keşfedilen %92)\nLIMIT 50;\n"};
+const svg = document.getElementById('erdSvg');
+let scale = 1.0, selectedTable = null, selectedRel = null;
+
+function esc(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function anchor(src, dst, idx) {
+  if (src === dst) {
+    const x1 = src.x + src.w, y1 = src.y + src.header_h + 14, y2 = y1 + 38;
+    return [x1, y1, x1+65, y1-20, x1+65, y2+20, x1, y2, x1+62, (y1+y2)/2];
+  }
+  const sxc = src.x + src.w/2, dxc = dst.x + dst.w/2;
+  const syc = src.y + src.h/2 + idx*12, dyc = dst.y + dst.h/2 + idx*12;
+  if (Math.abs(sxc - dxc) > 40) {
+    const x1 = sxc < dxc ? src.x+src.w : src.x, x2 = sxc < dxc ? dst.x : dst.x+dst.w;
+    if (Math.abs(src.level - dst.level) > 1) {
+      const arc = (src.y + dst.y)/2 < 260 ? -95 : 95;
+      const cx1 = x1 + (x2-x1)*0.30, cy1 = syc + arc, cx2 = x1 + (x2-x1)*0.70, cy2 = dyc + arc;
+      const my = 0.125*syc + 0.375*cy1 + 0.375*cy2 + 0.125*dyc;
+      return [x1, syc, cx1, cy1, cx2, cy2, x2, dyc, (x1+x2)/2, my];
+    }
+    const dx = (x2-x1)*0.45;
+    return [x1, syc, x1+dx, syc, x2-dx, dyc, x2, dyc, (x1+x2)/2, (syc+dyc)/2 + (idx*24 - 4)];
+  }
+  const y1 = src.y < dst.y ? src.y+src.h : src.y, y2 = src.y < dst.y ? dst.y : dst.y+dst.h;
+  return [sxc, y1, sxc, (y1+y2)/2, dxc, (y1+y2)/2, dxc, y2, (sxc+dxc)/2, (y1+y2)/2];
+}
+
+function render() {
+  const showDef = document.getElementById('chkDefined').checked;
+  const showDisc = document.getElementById('chkDiscovered').checked;
+  svg.setAttribute('width', DATA.width * scale);
+  svg.setAttribute('height', DATA.height * scale);
+  svg.setAttribute('viewBox', `0 0 ${DATA.width} ${DATA.height}`);
+
+  let out = `<defs>
+    <marker id="ad" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0,10 3.5,0 7" fill="#1d4ed8"/></marker>
+    <marker id="ak" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0,10 3.5,0 7" fill="#0f766e"/></marker>
+  </defs>`;
+
+  const labels = [];
+  const pairCount = {};
+  DATA.relationships.forEach(r => {
+    if (r.defined && !showDef) return;
+    if (!r.defined && !showDisc) return;
+    const pk = [r.parent_table, r.child_table].sort().join('|');
+    const idx = pairCount[pk] || 0; pairCount[pk] = idx + 1;
+    const src = DATA.tables[r.parent_table].box, dst = DATA.tables[r.child_table].box;
+    const [x1,y1,cx1,cy1,cx2,cy2,x2,y2,mx,my] = anchor(src, dst, idx);
+    const color = r.defined ? '#1d4ed8' : '#0f766e';
+    const dash = r.defined ? '' : 'stroke-dasharray="7,4"';
+    const marker = r.defined ? 'url(#ad)' : 'url(#ak)';
+    const w = (selectedRel === r.id) ? 3.5 : 2.0;
+    const d = `M ${x1} ${y1} C ${cx1} ${cy1}, ${cx2} ${cy2}, ${x2} ${y2}`;
+    out += `<path d="${d}" fill="none" stroke="${color}" stroke-width="${w}" ${dash} marker-end="${marker}"/>`;
+    out += `<path class="edge-hit" data-rel="${r.id}" d="${d}" fill="none" stroke="transparent" stroke-width="14"/>`;
+    labels.push({mx, my, l1: `${r.relationship} | %${r.confidence}`, l2: `${r.parent_columns.join('+')}→${r.child_columns.join('+')}`, color, id: r.id});
+  });
+
+  Object.values(DATA.tables).forEach(t => {
+    const b = t.box;
+    const cls = selectedTable === t.name ? 'table-group selected' : 'table-group';
+    out += `<g class="${cls}" data-table="${esc(t.name)}">`;
+    out += `<rect class="box" x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" rx="7" fill="#fff" stroke="#334155" stroke-width="1.3"/>`;
+    out += `<rect x="${b.x}" y="${b.y}" width="${b.w}" height="${b.header_h}" rx="7" fill="#1e3a5f"/>`;
+    out += `<rect x="${b.x}" y="${b.y+b.header_h-7}" width="${b.w}" height="7" fill="#1e3a5f"/>`;
+    out += `<text x="${b.x+10}" y="${b.y+22}" font-size="13" font-weight="700" fill="#fff">${esc(t.name)}</text>`;
+    out += `<text x="${b.x+b.w-10}" y="${b.y+21}" font-size="10.5" text-anchor="end" fill="#cbd5e1">${t.row_count} kayıt</text>`;
+    t.columns.forEach((c, i) => {
+      const ry = b.y + b.header_h + i * b.row_h;
+      if (i % 2 === 1) out += `<rect x="${b.x+1}" y="${ry}" width="${b.w-2}" height="${b.row_h}" fill="#f1f5f9"/>`;
+      let nx = b.x + 10;
+      if (c.badges.length) {
+        const bt = c.badges.join('/');
+        const isPk = c.badges.includes('PK');
+        const bw = 10 + bt.length * 6.5;
+        out += `<rect x="${nx}" y="${ry+4}" width="${bw}" height="14" rx="3" fill="${isPk?'#fef3c7':'#dbeafe'}"/>`;
+        out += `<text x="${nx+bw/2}" y="${ry+14.5}" font-size="9.5" font-weight="700" text-anchor="middle" fill="${isPk?'#92400e':'#1e40af'}">${bt}</text>`;
+        nx += bw + 6;
+      }
+      out += `<text x="${nx}" y="${ry+15}" font-size="11.5" fill="#0f172a">${esc(c.name)}</text>`;
+      out += `<text x="${b.x+b.w-10}" y="${ry+15}" font-size="10.5" text-anchor="end" fill="#64748b">${esc(c.type)}</text>`;
+    });
+    out += `</g>`;
+  });
+
+  labels.forEach(l => {
+    const pw = Math.max(84, Math.max(l.l1.length, l.l2.length) * 5.8 + 16);
+    out += `<g class="edge-label" data-rel="${l.id}">`;
+    out += `<rect x="${l.mx-pw/2}" y="${l.my-15}" width="${pw}" height="29" rx="6" fill="#fff" stroke="${l.color}" stroke-width="1.2"/>`;
+    out += `<text x="${l.mx}" y="${l.my-3}" font-size="10" font-weight="700" text-anchor="middle" fill="${l.color}">${esc(l.l1)}</text>`;
+    out += `<text x="${l.mx}" y="${l.my+9}" font-size="9.5" text-anchor="middle" fill="#64748b">${esc(l.l2)}</text>`;
+    out += `</g>`;
+  });
+
+  svg.innerHTML = out;
+  attachEvents();
+}
+
+function showTable(name) {
+  selectedTable = name; selectedRel = null; render();
+  const t = DATA.tables[name];
+  const rels = DATA.relationships.filter(r => r.parent_table === name || r.child_table === name);
+  let html = `<h2>Tablo: ${esc(t.name)}</h2>`;
+  html += `<div class="kv">
+    <div class="k">Toplam kayıt</div><div><b>${t.row_count}</b></div>
+    <div class="k">Primary Key</div><div>${t.pk.length ? esc(t.pk.join(', ')) : '<i>yok</i>'}</div>
+    <div class="k">Tanımlı FK</div><div>${t.fks.length ? t.fks.map(esc).join('<br>') : '<i>yok</i>'}</div>
+  </div>`;
+  html += `<table class="detail"><thead><tr><th>Kolon</th><th>Tip</th><th>NULL</th><th>Benzersiz</th></tr></thead><tbody>`;
+  t.columns.forEach(c => {
+    const b = c.badges.map(x => `<span class="badge ${x==='PK'?'b-pk':'b-def'}">${x}</span>`).join('');
+    html += `<tr><td>${b}${esc(c.name)}</td><td>${esc(c.type)}</td><td>${c.null_count}</td><td>${c.distinct_count}${c.has_duplicates?' (tekrarlı)':''}</td></tr>`;
+  });
+  html += `</tbody></table>`;
+  if (rels.length) {
+    html += `<h2 style="margin-top:14px">Bağlı İlişkiler (${rels.length})</h2>`;
+    rels.forEach(r => {
+      html += `<div style="padding:6px 8px;border:1px solid #e2e8f0;border-radius:6px;margin-bottom:6px;cursor:pointer" onclick="showRel(${r.id})">
+        <span class="badge ${r.defined?'b-def':'b-disc'}">${r.defined?'Tanımlı':'Keşfedilen'}</span>
+        <b>${esc(r.parent_table)}.${esc(r.parent_columns.join('+'))}</b> → <b>${esc(r.child_table)}.${esc(r.child_columns.join('+'))}</b>
+        <div class="muted">Tür: ${r.relationship} | Güven: %${r.confidence} | Eşleşme: ${r.match_rate ?? '-'}%</div>
+      </div>`;
+    });
+  }
+  document.getElementById('inspector').innerHTML = html;
+}
+
+function showRel(id) {
+  selectedRel = id; selectedTable = null; render();
+  const r = DATA.relationships.find(x => x.id === id);
+  let html = `<h2>İlişki Detayı</h2>
+    <span class="badge ${r.defined?'b-def':'b-disc'}">${esc(r.certainty)}</span>
+    <p><b>${esc(r.parent_table)}.${esc(r.parent_columns.join('+'))}</b> (1)<br>→ <b>${esc(r.child_table)}.${esc(r.child_columns.join('+'))}</b> (${r.relationship==='1:1'?'1':'N'})</p>
+    <div class="kv">
+      <div class="k">İlişki türü</div><div><b>${r.relationship}</b></div>
+      <div class="k">Güven skoru</div><div><b>%${r.confidence}</b></div>
+      <div class="k">Satır eşleşmesi</div><div>${r.match_rate !== null ? '%'+r.match_rate : '-'}</div>
+      <div class="k">Değer kapsaması</div><div>${r.coverage !== null ? '%'+r.coverage : '-'}</div>
+      <div class="k">Jaccard benzerliği</div><div>%${r.jaccard}</div>
+      <div class="k">Yetim değer sayısı</div><div>${r.orphan_count}${r.orphan_samples.length ? ' (ör: ' + esc(r.orphan_samples.join(', ')) + ')' : ''}</div>
+      <div class="k">Ortak değer sayısı</div><div>${r.common_count}</div>
+      <div class="k">İsim benzerliği</div><div>%${r.name_similarity}</div>
+    </div>
+    <h2>Skor Dökümü</h2>`;
+  Object.entries(r.breakdown).forEach(([k, v]) => {
+    html += `<div style="margin-bottom:6px;font-size:12px"><b>${esc(k)}:</b> ${v} puan
+      <div class="bar-wrap"><div class="bar-fill" style="width:${Math.min(100, v*2.5)}%"></div></div></div>`;
+  });
+  if (r.penalties.length) {
+    html += `<h2 style="margin-top:12px;color:#b91c1c">Yanlış Pozitif Cezaları</h2><ul>`;
+    r.penalties.forEach(p => { html += `<li style="font-size:12px">${esc(p.reason)} (-${p.points})</li>`; });
+    html += `</ul>`;
+  }
+  html += `<p class="muted" style="margin-top:10px"><b>Açıklama:</b> ${esc(r.explanation)}</p>`;
+  document.getElementById('inspector').innerHTML = html;
+}
+
+let drag = null;
+function attachEvents() {
+  svg.querySelectorAll('.table-group').forEach(g => {
+    g.addEventListener('mousedown', e => {
+      const name = g.dataset.table;
+      drag = { name, sx: e.clientX, sy: e.clientY, ox: DATA.tables[name].box.x, oy: DATA.tables[name].box.y, moved: false };
+    });
+  });
+  svg.querySelectorAll('[data-rel]').forEach(el => {
+    el.addEventListener('click', () => showRel(Number(el.dataset.rel)));
+  });
+}
+window.addEventListener('mousemove', e => {
+  if (!drag) return;
+  const dx = (e.clientX - drag.sx) / scale, dy = (e.clientY - drag.sy) / scale;
+  if (Math.abs(dx) > 3 || Math.abs(dy) > 3) drag.moved = true;
+  DATA.tables[drag.name].box.x = Math.max(10, drag.ox + dx);
+  DATA.tables[drag.name].box.y = Math.max(60, drag.oy + dy);
+  render();
+});
+window.addEventListener('mouseup', () => {
+  if (drag && !drag.moved) showTable(drag.name);
+  drag = null;
+});
+function showOverview() {
+  selectedTable = null; selectedRel = null; render();
+  const orphanRels = DATA.relationships.filter(r => r.orphan_count > 0);
+  let html = `<h2>Genel Özet & Graf Analizi</h2>
+    <p class="muted">Kolon istatistikleri için bir <b>tabloya</b>, güven skoru dökümü için bir <b>ilişki çizgisine</b> tıklayın. Kutuları sürükleyebilirsiniz.</p>
+    <div class="kv">
+      <div class="k">Veritabanı</div><div><b>${esc(DATA.db_name)}</b> (${esc(DATA.dialect)})</div>
+      <div class="k">Tablo sayısı</div><div>${Object.keys(DATA.tables).length}</div>
+      <div class="k">Gösterilen ilişki</div><div>${DATA.relationships.length}</div>
+      <div class="k">Elenen yanlış pozitif</div><div>${DATA.rejected_count} aday</div>
+      <div class="k">Hub tablolar</div><div>${DATA.hub_tables.length ? esc(DATA.hub_tables.join(', ')) : '-'}</div>
+      <div class="k">İzole tablolar</div><div>${DATA.isolated_tables.length ? esc(DATA.isolated_tables.join(', ')) : '-'}</div>
+    </div>`;
+  if (orphanRels.length) {
+    html += `<div class="warn-box"><b>Yetim Kayıt Uyarıları:</b><br>` +
+      orphanRels.map(r => `• ${esc(r.child_table)}.${esc(r.child_columns.join('+'))}: ${r.orphan_count} değer (ör: ${esc(r.orphan_samples.join(', '))})`).join('<br>') +
+      `</div>`;
+  }
+  html += `<div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px">
+    <h2 style="margin:0">Otomatik SQL (FK & JOIN)</h2>
+    <button class="btn-sm" onclick="navigator.clipboard?.writeText(DATA.sql_text)">SQL Kopyala</button>
+  </div>
+  <pre class="sql-box">${esc(DATA.sql_text)}</pre>`;
+  document.getElementById('inspector').innerHTML = html;
+}
+
+function zoom(f) { scale = Math.max(0.4, Math.min(2.2, scale * f)); render(); }
+function resetView() { scale = 1.0; render(); }
+document.getElementById('chkDefined').onchange = render;
+document.getElementById('chkDiscovered').onchange = render;
+showOverview();
+</script>
+</body>
+</html>
